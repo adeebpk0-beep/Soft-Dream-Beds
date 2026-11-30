@@ -1072,6 +1072,7 @@ document.getElementById('publishBed').addEventListener('click', async function (
     
 
 </script>
+
 <script>
 async function loadBeds() {
   const { data, error } = await supabaseClient
@@ -1087,21 +1088,13 @@ async function loadBeds() {
   const container = document.getElementById('beds-list');
 
   container.innerHTML = data.map(bed => {
-    const images = (
-  Array.isArray(bed.image_paths) && bed.image_paths.length > 0
-    ? bed.image_paths
-    : bed.image_path
-      ? [bed.image_path]
-      : []
-).filter(url => typeof url === 'string' && url.trim() !== '');
+    const image = bed.image_path || 
+      (Array.isArray(bed.image_paths) ? bed.image_paths[0] : '');
+
     return `
       <div style="background:white;padding:15px;margin:15px;border-radius:12px;">
-        <div style="display:flex;gap:10px;overflow-x:auto;">
-          ${images.map(url => `
-            <img src="${url}"
-              style="width:260px;height:260px;object-fit:cover;border-radius:10px;flex-shrink:0;">
-          `).join('')}
-        </div>
+        <img src="${image}"
+          style="width:260px;height:260px;object-fit:cover;border-radius:10px;">
         <h3>${bed.name}</h3>
         <p>${bed.price} SAR</p>
       </div>
@@ -1110,8 +1103,7 @@ async function loadBeds() {
 }
 
 loadBeds();
-    
-  </script>
+</script>
   
 </body>
   </html>
