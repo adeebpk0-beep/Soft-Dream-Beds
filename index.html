@@ -1087,9 +1087,13 @@ async function loadBeds() {
   const container = document.getElementById('beds-list');
 
   container.innerHTML = data.map(bed => {
-    const images = Array.isArray(bed.image_paths)
-  ? bed.image_paths
-  : [bed.image_path];
+    const images = (
+  Array.isArray(bed.image_paths) && bed.image_paths.length > 0
+    ? bed.image_paths
+    : bed.image_path
+      ? [bed.image_path]
+      : []
+).filter(url => typeof url === 'string' && url.trim() !== '');
     return `
       <div style="background:white;padding:15px;margin:15px;border-radius:12px;">
         <div style="display:flex;gap:10px;overflow-x:auto;">
