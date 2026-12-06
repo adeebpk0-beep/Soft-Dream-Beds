@@ -1087,19 +1087,58 @@ async function loadBeds() {
 
   const container = document.getElementById('beds-list');
 
-  container.innerHTML = data.map(bed => {
-    const image = bed.image_path || 
-      (Array.isArray(bed.image_paths) ? bed.image_paths[0] : '');
+  if (!container) return;
+
+  container.innerHTML = data.map((bed, index) => {
+    const images = Array.isArray(bed.image_paths) && bed.image_paths.length
+      ? bed.image_paths
+      : bed.image_path ? [bed.image_path] : [];
 
     return `
-      <div style="background:white;padding:15px;margin:15px;border-radius:12px;">
-        <img src="${image}"
-          style="width:260px;height:260px;object-fit:cover;border-radius:10px;">
+      <div class="card">
+        <img
+          src="${images[0] || ''}"
+          alt="${bed.name}"
+          style="width:100%;height:260px;object-fit:cover;cursor:pointer;"
+          onclick="openProductGallery(${index}, 0)"
+        >
         <h3>${bed.name}</h3>
-        <p>${bed.price} SAR</p>
+        <p class="price">${bed.price} SAR</p>
+        <div class="order">
+          <a class="btn"
+             href="https://wa.me/966560019721?text=${encodeURIComponent('أريد طلب ' + bed.name)}">
+             اطلب الآن
+          </a>
+        </div>
       </div>
     `;
   }).join('');
+
+  window.uploadedBeds = data;
+}
+
+function openProductGallery(bedIndex, imageIndex) {
+  const bed = window.uploadedBeds[bedIndex];
+
+  const images = Array.isArray(bed.image_paths) && bed.image_paths.length
+    ? bed.image_paths
+    : bed.image_path ? [bed.image_path] : [];
+
+  window.currentProductImages = images;
+  window.currentProductImage = imageIndex;
+
+  document.getElementById('galleryImage').src = images[imageIndex];
+  document.getElementById('gallery').style.display = 'flex';
+}
+
+function changeImage(direction) {
+  const images = window.currentProductImages;
+
+  window.currentProductImage =
+    (window.currentProductImage + direction + images.length) % images.length;
+
+  document.getElementById('galleryImage').src =
+    images[window.currentProductImage];
 }
 
 loadBeds();
