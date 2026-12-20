@@ -991,7 +991,9 @@ supabaseClient.auth.getSession().then(function (result) {
 });
   </script>
 
-<!-- Soft Dream Beds Admin Upload -->
+    document.getElementById('bedName').value = '';
+    document.getElementById('bedPrice').value = '';
+    document.getEle<!-- Soft Dream Beds Admin Upload -->
 <section id="admin-upload" style="max-width:500px;margin:30px auto;padding:20px;background:#fff0f6;border-radius:15px;font-family:Arial;text-align:center;">
   <h2>Admin - Add New Bed</h2>
   <input id="bedName" type="text" placeholder="Bed name" style="width:95%;padding:12px;margin:8px 0;box-sizing:border-box;">
@@ -1057,9 +1059,7 @@ document.getElementById('publishBed').addEventListener('click', async function (
     if (saveError) throw saveError;
 
     message.textContent = 'Bed uploaded successfully!';
-    document.getElementById('bedName').value = '';
-    document.getElementById('bedPrice').value = '';
-    document.getElementById('bedPhoto').value = '';
+mentById('bedPhoto').value = '';
 
     await loadBeds();
 
@@ -1114,7 +1114,8 @@ async function loadBeds() {
     `;
   }).join('');
 
-  window.uploadedBeds = data;
+  window.uploadedBeds = data
+console.log("ALL BEDS:", window.uploadedBeds);
 }
 
 function openProductGallery(bedIndex, imageIndex) {
