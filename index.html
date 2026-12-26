@@ -816,7 +816,29 @@
           }]);
 
         if (saveError) throw saveError;
+        
 
+const { error: notificationError } =
+  await supabaseClient.functions.invoke(
+    "send-bed-notification",
+    {
+      body: {
+        title: "🩷 سرير جديد متوفر الآن!",
+body: "اكتشفوا أحدث تصاميم الأسرة من Soft Dream Beds. السعر: " + price + " ريال",
+        url: window.location.href
+      }
+    }
+  );
+
+if (notificationError) {
+  console.error("Notification error:", notificationError);
+  setMessage(
+    message,
+    "Bed publish ho gaya, lekin notification nahi bheji gayi: " + notificationError.message,
+    "error"
+  );
+}
+        
         $("bedName").value = "";
         $("bedPrice").value = "";
         $("bedPhoto").value = "";
